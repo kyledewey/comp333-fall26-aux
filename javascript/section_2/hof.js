@@ -63,3 +63,17 @@ function printLessThan10(arr) {
 // 	}
 //     }
 // }
+
+function callMe(foo) {
+    return foo();
+}
+
+function indirectIf(bool, a, b) {
+    if (bool) {
+	return a();
+    } else {
+	return b();
+    }
+}
+
+// FOR MONDAY: indirectWhile, filter and friends

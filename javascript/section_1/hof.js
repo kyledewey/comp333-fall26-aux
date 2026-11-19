@@ -54,3 +54,47 @@ function printLessThan5(arr) {
 function printLessThan10(arr) {
     printLessThan(arr, 10);
 }
+
+function callMe(foo) {
+    foo();
+}
+
+// a: boolean
+// foo: function
+// bar: function
+function indirectIf(a, foo, bar) {
+    if (a) {
+	foo();
+    } else {
+	bar();
+    }
+}
+
+// f1: function that returns boolean
+function indirectWhile(condition, body) {
+    if (condition()) {
+	body();
+	indirectWhile(condition, body);
+    }
+}
+
+    
+function sum(arr) {
+    let result = 0;
+    for (let index = 0; index < arr.length; index++) {
+	let element = arr[index];
+	result = result + element;
+    }
+    return result;
+}
+
+function product(arr) {
+    let result = 1;
+    for (let index = 0; index < arr.length; index++) {
+	let element = arr[index];
+	result = result * element;
+    }
+    return result;
+}
+
+// FOR MONDAY: abstract over sum and product for reduce
