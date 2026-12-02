@@ -76,4 +76,11 @@ function indirectIf(bool, a, b) {
     }
 }
 
-// FOR MONDAY: indirectWhile, filter and friends
+// condition and body are both functions
+// which take no parameters
+function indirectWhile(condition, body) {
+    if (condition()) {
+	body();
+	indirectWhile(condition, body);
+    }
+}

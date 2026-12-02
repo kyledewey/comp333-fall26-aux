@@ -79,22 +79,51 @@ function indirectWhile(condition, body) {
 }
 
     
-function sum(arr) {
-    let result = 0;
+// func: (currentAccumulator, currentElement) => newAccumulator
+function reduce(arr, func, startingValue) {
+    let accumulator = startingValue;
     for (let index = 0; index < arr.length; index++) {
 	let element = arr[index];
-	result = result + element;
+	accumulator = func(accumulator, element);
     }
-    return result;
+
+    return accumulator;
+}
+
+function sum(arr) {
+    return reduce(arr, (a, e) => a + e, 0);
+    // let result = 0;
+    // for (let index = 0; index < arr.length; index++) {
+    // 	let element = arr[index];
+    // 	result = result + element;
+    // }
+    // return result;
 }
 
 function product(arr) {
-    let result = 1;
-    for (let index = 0; index < arr.length; index++) {
-	let element = arr[index];
-	result = result * element;
-    }
-    return result;
+    return reduce(arr, (a, e) => a * e, 1);
+    // let result = 1;
+    // for (let index = 0; index < arr.length; index++) {
+    // 	let element = arr[index];
+    // 	result = result * element;
+    // }
+    // return result;
 }
 
-// FOR MONDAY: abstract over sum and product for reduce
+function foo(f1, f2) {
+    f1();
+    f2();
+}
+
+function bar(f) {
+    return f(1, 2);
+}
+
+function baz(f, a) {
+    return f(2, a);
+}
+
+function blah(x) {
+    return (y) => x * y;
+}
+
