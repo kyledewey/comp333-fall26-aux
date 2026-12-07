@@ -14,12 +14,23 @@ function makeRectangle(w, h) {
     return { 'width': w, 'height': h };
 }
 
+// let rectanglePrototype = {
+//     'getArea' : function() {
+// 	return this.width * this.height;
+//     }
+// };
+
 // Constructors - take parameters, make an object
+Rectangle.prototype.getArea = function() {
+    return this.width * this.height;
+}
 function Rectangle(w, h) {
     // this: a reference to the object being created
     // this = {};
+    // this.__proto__ = Rectangle.prototype;
     this.width = w;
-    this.height = h;
+    this.height = h;    
+    //this.__proto__ = rectanglePrototype;
     // return this;
 }
 

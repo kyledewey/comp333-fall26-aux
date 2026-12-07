@@ -84,3 +84,43 @@ function indirectWhile(condition, body) {
 	indirectWhile(condition, body);
     }
 }
+
+// operation: (currentAccumulator, currentElement) =>
+//              newAccumulator
+function reduce(arr, operation, startingValue) {
+    let accumulator = startingValue;
+    for (let index = 0; index < arr.length; index++) {
+	let element = arr[index];
+	accumulator = operation(accumulator, element);
+    }
+    return accumulator;
+}
+
+function add(x, y) {
+    let temp = x + y;
+    return temp;
+}
+// add(1, 2);
+// add(3, 4);
+
+function sum(arr) {
+    return reduce(arr, (a, e) => a + e, 0);
+    // let result = 0;
+    // for (let index = 0; index < arr.length; index++) {
+    // 	let element = arr[index];
+    // 	result = result + element;
+    // }
+    // return result;
+}
+
+function product(arr) {
+    return reduce(arr, (a, e) => a * e, 1);
+    // let result = 1;
+    // for (let index = 0; index < arr.length; index++) {
+    // 	let element = arr[index];
+    // 	result = result * element;
+    // }
+    // return result;
+}
+
+// MONDAY: go over 3 and 4, then OOP in JavaScript
