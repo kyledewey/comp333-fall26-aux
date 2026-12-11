@@ -42,3 +42,10 @@ function Rectangle(w, h) {
 //    Define objects
 //    Objects inherit from other objects
 
+// Dog must be a constructor (kind of function); constructors return new objects
+// Dog takes one parameter
+// returned object has a name field
+function Dog(param) {
+    this.name = param;
+}
+
